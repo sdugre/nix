@@ -179,6 +179,8 @@
       rewrite = {
         "albumartist that dog\\." = "That Dog";
         "artist that dog\\." = "That Dog";
+        "albumartist John Coltrane Quartet" = "John Coltrane Quartet, The";
+        "artist John Coltrane Quartet" = "John Coltrane Quartet, The";
       };
     };
   };
