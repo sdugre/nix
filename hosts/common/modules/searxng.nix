@@ -4,9 +4,10 @@
   lib,
   hostname,
   ...
-}:{
+}:
+{
 
-  networking.firewall.allowedTCPPorts = [8888];
+  networking.firewall.allowedTCPPorts = [ 8888 ];
 
   sops.secrets.searxng-secret = {
     sopsFile = ../../${hostname}/secrets.yaml;
@@ -37,11 +38,13 @@
         port = 8888;
         bind_address = "0.0.0.0";
         secret_key = "@SEARXNG_SECRET@";
+        base_url = "https://search.seandugre.com/";
       };
       # Search engines
       engines = lib.mapAttrsToList (name: value: { inherit name; } // value) {
         "duckduckgo".disabled = false;
         "wikidata".disabled = true;
+        "brave".disabled = true; # temp disable due to: https://github.com/searxng/searxng/issues/6967
       };
     };
   };

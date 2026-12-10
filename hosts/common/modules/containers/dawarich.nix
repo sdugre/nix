@@ -4,12 +4,14 @@
   lib,
   hostname,
   ...
-}: let
+}:
+let
   basePath = "/var/lib/containers/dawarich";
   domain = "seandugre.com";
   subdomain = "loc";
   port = 3070;
-in {
+in
+{
   sops.secrets."dawarich.env" = {
     sopsFile = ../../../${hostname}/secrets.yaml;
   };
@@ -28,8 +30,8 @@ in {
       "${backend}-dawarich_db.service"
     ];
     script = ''
-            ${pkgs.podman}/bin/podman pod exists dawarich || \
-            ${pkgs.podman}/bin/podman pod create -n dawarich -p '0.0.0.0:${toString port}:3000'
+      ${pkgs.podman}/bin/podman pod exists dawarich || \
+      ${pkgs.podman}/bin/podman pod create -n dawarich -p '0.0.0.0:${toString port}:3000'
     '';
   };
 
@@ -51,7 +53,7 @@ in {
   # Create folders for the containers
   systemd.tmpfiles.rules = [
     "d ${basePath} 0755 root root -"
-    "d ${basePath}/shared 0755 root root -"
+    "d ${basePath}/shared 0775 999 1000 -"
     "d ${basePath}/db_data 0755 root root -"
     "d ${basePath}/public 0755 root root -"
     "d ${basePath}/watched 0755 root root -"
@@ -62,8 +64,16 @@ in {
   virtualisation.oci-containers.containers = {
 
     dawarich_redis = {
-      image = "redis:7.4-alpine";
-      cmd = [ "redis-server" ];
+      image = "docker.io/library/redis:8-alpine";
+      cmd = [
+        "redis-server"
+        "--save"
+        "900 1"
+        "--save"
+        "300 10"
+        "--appendonly"
+        "no"
+      ];
       volumes = [
         "${basePath}/shared:/data"
       ];
@@ -71,7 +81,8 @@ in {
       log-driver = "journald";
       extraOptions = [
         "--pod=dawarich"
-        "--health-cmd=[\"redis-cli\", \"--raw\", \"incr\", \"ping\"]"
+        #        "--health-cmd=[\"redis-cli\", \"--raw\", \"incr\", \"ping\"]"
+        "--health-cmd=redis-cli ping"
         "--health-interval=10s"
         "--health-retries=5"
         "--health-start-period=30s"
@@ -112,8 +123,15 @@ in {
       environmentFiles = [
         config.sops.secrets."dawarich.env".path
       ];
-      cmd = [ "bin/rails" "server" "-p" "3000" "-b" "0.0.0.0" ];
-      autoStart = true; 
+      cmd = [
+        "bin/rails"
+        "server"
+        "-p"
+        "3000"
+        "-b"
+        "0.0.0.0"
+      ];
+      autoStart = true;
       environment = {
         "APPLICATION_HOSTS" = "${subdomain}.${domain},localhost";
         "APPLICATION_PROTOCOL" = "http";
@@ -152,13 +170,12 @@ in {
       ];
     };
   };
-  
+
   services.nginx.virtualHosts."${subdomain}.${domain}" = {
     useACMEHost = "${domain}";
     forceSSL = true;
     enableAuthelia = true;
-    extraConfig = ''
-    '';
+    extraConfig = "";
     locations."/" = {
       proxyPass = "http://192.168.1.200:${toString port}";
       proxyWebsockets = true;
