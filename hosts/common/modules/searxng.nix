@@ -46,6 +46,17 @@
         "wikidata".disabled = true;
         "brave".disabled = true; # temp disable due to: https://github.com/searxng/searxng/issues/6967
       };
+      # Proxy searx requests through gluetun container
+      outgoing = {
+        proxies = {
+          "all://" = [ "http://127.0.0.1:8889" ];
+        };
+        request_timeout = 6.0; # VPN adds latency; raise if engines time out
+      };
     };
+  };
+  systemd.services.searx = {
+    after = [ "podman-gluetun.service" ];
+    wants = [ "podman-gluetun.service" ];
   };
 }

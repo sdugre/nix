@@ -1,7 +1,5 @@
 {
   config,
-  pkgs,
-  lib,
   hostname,
   ...
 }:
@@ -51,7 +49,9 @@
         VPN_SERVICE_PROVIDER = "airvpn";
         VPN_TYPE = "wireguard"; # see below for wireguard environmental file
         FIREWALL_INPUT_PORTS = "8283,9091";
-        FIREWALL_OUTBOUND_SUBNETS = "192.168.1.0/24";
+        FIREWALL_OUTBOUND_SUBNETS = "192.168.1.0/24,10.88.0.0/16"; # later is podman bridge subnet
+        HTTPPROXY = "on"; # proxy for searx
+        HTTPPROXY_LISTENING_ADDRESS = ":8888";
       };
       environmentFiles = [ config.sops.secrets.gluetun-wg-env.path ];
       extraOptions = [
@@ -63,10 +63,10 @@
       ];
       ports = [
         "8283:8283/tcp"
-
         "9092:9091" # Transmission Web UI
         "51413:51413" # Transmission peer TCP
         "51413:51413/udp" # Transmission peer UDP
+        "127.0.0.1:8889:8888/tcp" # gluetun HTTP proxy for searx
       ];
       autoStart = true;
     };
