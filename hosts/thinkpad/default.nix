@@ -49,7 +49,6 @@
     audacity_3 # since they inexplicably removed export based on labels in new version
     backlight # personal script for brightness control
     ifuse # optional, to mount using 'ifuse'
-    lemonade # copy paste for nvim
     libreoffice-qt # office suite
     libimobiledevice # iphone mount
     mailclean # email cleanup tool
