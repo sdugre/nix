@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  lib,
   ...
 }:
 {
@@ -57,11 +58,12 @@
           setupOpts = {
             keymap = {
               preset = "default";
-              "<Tab>" = [
+              "<Tab>" = lib.mkForce [
+                # nvf appends its own Tab -> select_next to this list; mkForce replaces it so Tab inserts a real tab
                 "snippet_forward"
                 "fallback"
               ];
-              "<S-Tab>" = [
+              "<S-Tab>" = lib.mkForce [
                 "snippet_backward"
                 "fallback"
               ];

@@ -1,10 +1,7 @@
 {
   inputs,
-  outputs,
-  lib,
   config,
   pkgs,
-  nixos-hardware,
   ...
 }:
 {
@@ -45,9 +42,10 @@
   environment.systemPackages = [
   ]
   ++ (with pkgs; [
-    #      audacity                   # audio editor - this will install version 4
+    # audacity                   # audio editor - this will install version 4
     audacity_3 # since they inexplicably removed export based on labels in new version
     backlight # personal script for brightness control
+    freecad # parametric CAD program
     ifuse # optional, to mount using 'ifuse'
     libreoffice-qt # office suite
     libimobiledevice # iphone mount
