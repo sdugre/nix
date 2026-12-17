@@ -6,7 +6,8 @@
   pkgs,
   nixos-hardware,
   ...
-}: {
+}:
+{
   # You can import other NixOS modules here
   imports = [
     ./hardware-configuration.nix
@@ -36,30 +37,29 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  environment.systemPackages =
-    [
-    ]
-    ++ (with pkgs; [
-      ifuse # optional, to mount using 'ifuse'
-      libreoffice-qt # office suite
-      libimobiledevice # iphone mount
-      librecad  # 2D autoCad replacement
-      handbrake # video transcoder
-      remmina   # RDP
-      wireshark # network monitoring tool
-      xournalpp # annotate pdfs
-      kitty
-    ]);
+  environment.systemPackages = [
+  ]
+  ++ (with pkgs; [
+    freecad # parametric CAD program
+    handbrake # video transcoder
+    ifuse # optional, to mount using 'ifuse'
+    kitty
+    libimobiledevice # iphone mount
+    librecad # 2D autoCad replacement
+    libreoffice-qt # office suite
+    remmina # RDP
+    wireshark # network monitoring tool
+    xournalpp # annotate pdfs
+  ]);
 
-  networking.firewall.allowedTCPPorts = [ 
-    3389    # RDM for remmina
-  ]; 
+  networking.firewall.allowedTCPPorts = [
+    3389 # RDM for remmina
+  ];
 
   services.usbmuxd.enable = true; # for iphone mount
-  
+
   nix.settings = {
     extra-substituters = [ "http://bin-cache" ];
     extra-trusted-public-keys = [ "bin-cache:O7CCOIP4nu44qHdDzUuf1cEDSiCe0ArU8EM3QDJSLPY=" ];
   };
 }
-
