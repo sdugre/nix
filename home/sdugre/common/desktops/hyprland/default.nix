@@ -174,6 +174,12 @@ in
           sensitivity = ${builtins.toJSON trackpad.sensitivity},
           accel_profile = ${builtins.toJSON trackpad.accelProfile},
         })
+
+        hl.device({
+          name = "tpps/2-elan-trackpoint",
+          scroll_method = "no_scroll",
+        })
+
       '';
 
       settings = {
