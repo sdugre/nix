@@ -45,6 +45,7 @@
     # audacity                   # audio editor - this will install version 4
     audacity_3 # since they inexplicably removed export based on labels in new version
     backlight # personal script for brightness control
+    bambu-studio # 3D printer slicer
     freecad # parametric CAD program
     ifuse # optional, to mount using 'ifuse'
     libreoffice-qt # office suite
