@@ -181,7 +181,7 @@ in
         })
 
       '';
-
+      #                hl.exec_cmd("${pkgs.hypridle}/bin/hypridle")
       settings = {
         on = {
           _args = [
@@ -189,7 +189,6 @@ in
             (lua ''
               function()
                 hl.exec_cmd("${pkgs.networkmanagerapplet}/bin/nm-applet --indicator")
-                hl.exec_cmd("${pkgs.hypridle}/bin/hypridle")
                 hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
                 hl.exec_cmd("${pkgs.blueman}/bin/blueman-applet")
                 ${lib.optionalString (!config.device.isLaptop) ''
