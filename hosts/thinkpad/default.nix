@@ -48,7 +48,7 @@
     bambu-studio # 3D printer slicer
     freecad # parametric CAD program
     ifuse # optional, to mount using 'ifuse'
-    libreoffice-qt # office suite
+    libreoffice # office suite # temp switch to libreoffice from libreoffice-qt due to build error 2026-12-27
     libimobiledevice # iphone mount
     mailclean # email cleanup tool
     python311Packages.requests # may be necessary for beets plugin
